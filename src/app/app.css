@@ -1,0 +1,61 @@
+/* Cabecera estilo Pokéball */
+.titulo {
+  background-color: #ef5350; /* Rojo Pokémon */
+  color: white;
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  padding: 20px;
+  border-bottom: 6px solid #222; /* Línea negra central */
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Barra de navegación */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones del menú */
+.boton {
+  text-decoration: none;
+  background-color: #ffcb05; /* Amarillo Pikachu */
+  color: #2a75bb; /* Azul Pokémon */
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: 2px solid #2a75bb;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.boton:hover {
+  background-color: #2a75bb;
+  color: #ffcb05;
+  transform: translateY(-2px);
+}
+
+/* Botón diferente para administración */
+.admin {
+  background-color: #333;
+  color: white;
+  border-color: #333;
+}
+
+.admin:hover {
+  background-color: #555;
+  color: white;
+}
+
+/* Contenedor principal donde cargan las rutas */
+.contenido {
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 0 15px;
+  font-family: Arial, sans-serif;
+}

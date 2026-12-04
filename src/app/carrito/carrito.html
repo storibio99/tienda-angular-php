@@ -1,0 +1,82 @@
+<h2 class="subtitulo">Tu Carrito Pokémon</h2>
+
+@if (productosCarrito().length > 0) {
+  
+  <!-- Barra superior de acciones globales -->
+  <div (click)="vaciarCarrito()" class="carrito-acciones-globales">
+    <button class="btn-vaciar">
+      🗑️ Vaciar Carrito
+    </button>
+    <button (click)="realizarPedido()" class="btn-pedido">
+      ⚡ Realizar Pedido
+    </button>
+  </div>
+
+  <!-- Lista de productos en el carrito -->
+  <div class="lista-carrito">
+    @for (pc of productosCarrito(); track pc.producto.id) {
+      <div class="tarjeta-carrito">
+        
+        <!-- Imagen del Pokémon -->
+        <div class="carrito-img-container">
+          <img 
+            src="server/imagenes/{{pc.producto.id}}.jpg" 
+            alt="{{pc.producto.nombre}}"
+            (error)="$any($event.target).src = 'server/imagenes/masterball.png'" 
+          />
+        </div>
+
+        <!-- Información principal -->
+        <div class="carrito-info">
+          <div class="tarjeta-header">
+            <span class="pokedex">#{{pc.producto.numero_pokedex}}</span>
+            @if (pc.producto.es_shiny == 1) {
+              <span class="shiny">✨ Shiny</span>
+            }
+          </div>
+
+          <h3 class="nombre">{{pc.producto.nombre}}</h3>
+
+          <div class="tipos">
+            <span class="badge">{{pc.producto.tipo_principal}}</span>
+            @if (pc.producto.tipo_secundario) {
+              <span class="badge">{{pc.producto.tipo_secundario}}</span>
+            }
+          </div>
+
+          <div class="precio-unitario">
+            Precio unitario: <strong>{{pc.producto.precio}} €</strong>
+          </div>
+        </div>
+
+        <!-- Controles de cantidad, subtotal y eliminar -->
+        <div class="carrito-controles">
+          <div class="control-cantidad">
+            <label>Cantidad:</label>
+            <input 
+              #inputCantidad
+              (change)="cambiarCantidad(pc, inputCantidad.valueAsNumber)"
+              type="number" 
+              value="{{pc.cantidad}}" 
+              min="1" 
+              [max]="pc.producto.stock" 
+              class="input-cantidad"
+            />
+          </div>
+
+          <button (click)="borrarProducto(pc.producto.id)" class="btn-borrar">
+            ✕ Borrar producto
+          </button>
+        </div>
+
+      </div>
+    }
+  </div>
+
+} @else {
+  <!-- Estado cuando el carrito está vacío -->
+  <div class="carrito-vacio">
+    <img src="server/imagenes/masterball.png" alt="Carrito vacío" />
+    <p>Tu equipo está vacío. ¡Sal a capturar algunos Pokémon!</p>
+  </div>
+}

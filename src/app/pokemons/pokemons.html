@@ -1,0 +1,52 @@
+<h2 class="subtitulo">Listado de Pokémons</h2>
+
+
+<div class="grid-pokemons">
+
+  @for (p of pokemons(); track p.id) {
+    <div class="tarjeta">
+      
+      <div class="tarjeta-header">
+        <span class="pokedex">#{{p.numero_pokedex}}</span>
+        @if (p.es_shiny == 1) {
+          <span class="shiny">✨ Shiny</span>
+        }
+      </div>
+
+      <h3 class="nombre">{{p.nombre}}</h3>
+
+        <img 
+          src="server/imagenes/{{p.id}}.jpg" 
+          style="height: 200px;" 
+          (error)="$any($event.target).src = 'server/imagenes/masterball.png'" 
+        />
+      
+
+
+      <div class="tipos">
+        <span class="badge">{{p.tipo_principal}}</span>
+        @if (p.tipo_secundario) {
+          <span class="badge">{{p.tipo_secundario}}</span>
+        }
+      </div>
+
+      <div class="detalles">
+        <span><strong>Stock:</strong> {{p.stock}} uds.</span>
+      </div>
+
+      <div class="detalles acciones-compra">
+  <div class="fila-carrito">
+    
+    <input #cantInput (change)="cambiarCantidad(p, cantInput.valueAsNumber)" type="number" value="1" min="1" max="p.stock" class="input-cantidad">
+    <button (click)="agregarAlCarrito(p)" class="btn-carrito">Añadir al carrito</button>
+  </div>
+  <a (click)="verDetalles(p.id)" class="link-detalles" style="cursor: pointer;">Ver detalles</a>
+</div>
+
+      <div class="precio">
+        {{p.precio}} €
+      </div>
+
+    </div>
+  }
+</div>

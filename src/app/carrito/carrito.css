@@ -1,0 +1,250 @@
+/* Título principal (igual al listado) */
+.subtitulo {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+/* Barra superior de botones globales */
+.carrito-acciones-globales {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto 25px auto;
+  padding: 15px 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.btn-vaciar {
+  background-color: #fff;
+  color: #e74c3c;
+  border: 2px solid #e74c3c;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-vaciar:hover {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.btn-pedido {
+  background-color: #2ecc71;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-pedido:hover {
+  background-color: #27ae60;
+  transform: translateY(-2px);
+}
+
+/* Contenedor de la lista de ítems */
+.lista-carrito {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Tarjeta horizontal de cada Pokémon en el carrito */
+.tarjeta-carrito {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eaeaea;
+  transition: transform 0.2s ease;
+  gap: 20px;
+}
+
+.tarjeta-carrito:hover {
+  transform: translateY(-2px);
+}
+
+/* Imagen */
+.carrito-img-container {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f6f8;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.carrito-img-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Columna central: Datos del Pokémon */
+.carrito-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tarjeta-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pokedex {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #7f8c8d;
+}
+
+.shiny {
+  background: linear-gradient(135deg, #fff3cd, #ffe69c);
+  color: #856404;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid #ffeeba;
+}
+
+.nombre {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #2c3e50;
+  text-transform: capitalize;
+}
+
+.tipos {
+  display: flex;
+  gap: 6px;
+}
+
+.badge {
+  background-color: #eef2f7;
+  color: #34495e;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.precio-unitario {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* Columna derecha: Cantidad, Subtotal y Borrar */
+.carrito-controles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 150px;
+}
+
+.control-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.input-cantidad {
+  width: 60px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.subtotal {
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.subtotal span {
+  font-weight: 800;
+  color: #27ae60;
+}
+
+.btn-borrar {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
+.btn-borrar:hover {
+  color: #c0392b;
+}
+
+/* Mensaje de carrito vacío */
+.carrito-vacio {
+  text-align: center;
+  padding: 50px 20px;
+  max-width: 500px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.carrito-vacio img {
+  width: 80px;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+
+.carrito-vacio p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* Adaptación para móviles */
+@media (max-width: 650px) {
+  .tarjeta-carrito {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .tarjeta-header, .tipos {
+    justify-content: center;
+  }
+
+  .carrito-controles {
+    align-items: center;
+    width: 100%;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+  }
+}

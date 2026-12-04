@@ -1,0 +1,115 @@
+.form-productos {
+  font-family: inherit;
+  background-color: #ffffff;
+  border: 3px solid #2a75bb;
+  border-radius: 15px;
+  padding: 25px;
+  max-width: 520px;
+  margin: 25px auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.form-productos *,
+.form-productos *::before,
+.form-productos *::after {
+  box-sizing: border-box;
+}
+
+.form-productos .form-title {
+  margin: 0 0 20px 0;
+  text-align: center;
+  color: #2a75bb;
+  font-size: 1.5em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+/* Subtítulos para reemplazar tus etiquetas <p> */
+.form-productos .section-subtitle {
+  margin: 10px 0 12px 0;
+  color: #2a75bb;
+  font-weight: bold;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-productos .form-group {
+  margin-bottom: 15px;
+}
+
+.form-productos .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr; /* Un poco más ancho para el nº de tarjeta */
+  gap: 15px;
+}
+
+.form-productos .detalles-box {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  border: 1px solid #eceff1;
+}
+
+.form-productos label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #444;
+}
+
+.form-productos input[type="text"],
+.form-productos select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #dce4ec;
+  border-radius: 8px;
+  font-size: 0.95em;
+  font-family: inherit;
+  color: #222;
+  background-color: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-productos input[type="text"]:focus,
+.form-productos select:focus {
+  outline: none;
+  border-color: #ef5350;
+  box-shadow: 0 0 0 3px rgba(239, 83, 80, 0.15);
+}
+
+/* Botón estilo Pikachu (#ffcb05) con hover rojo (#ef5350) */
+.form-productos .btn-submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #ffcb05;
+  color: #2a75bb;
+  border: 2px solid #2a75bb;
+  border-radius: 10px;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.form-productos .btn-submit:hover {
+  background-color: #ef5350;
+  color: #ffffff;
+  border-color: #ef5350;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .form-productos .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
